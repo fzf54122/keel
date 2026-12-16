@@ -2,7 +2,7 @@
   "keel": {
     "slug": "keel",
     "repo": "keel",
-    "defaultLanguage": "zh",
+    "defaultLanguage": "en",
     "zh": {
       "name": "Keel",
       "kind": "FastAPI 应用脚手架",
