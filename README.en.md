@@ -24,7 +24,7 @@ A ship can launch without furniture. It cannot launch without a keel.
 - Write APIs with **ViewSets** (DRF muscle memory)
 - Persist with **SQLAlchemy 2.x async**
 - Ship with **JWT + RBAC + audit + a demo module**
-- Leave generic CRUD to [`fast_generic_api`](https://github.com/fzf54122/fast_generic_api)
+- Leave generic CRUD to [`fast_generic_api`](https://github.com/fzf54122/facet-api)
 
 You own the business. Keel nails structure, conventions, and bootstrap.
 
@@ -235,7 +235,7 @@ Keel **uses** it. Keel is **not** named after it.
 
 | | Project | Role |
 | --- | --- | --- |
-| ⚙️ | [fast_generic_api](https://github.com/fzf54122/fast_generic_api) | CRUD engine |
+| ⚙️ | [fast_generic_api](https://github.com/fzf54122/facet-api) | CRUD engine |
 | ⚡ | [FastAPI](https://fastapi.tiangolo.com/) | async web core |
 | 🗄️ | [SQLAlchemy](https://www.sqlalchemy.org/) · [Alembic](https://alembic.sqlalchemy.org/) | ORM · migrations |
 | 🎯 | [Django REST framework](https://www.django-rest-framework.org/) | the ViewSet feel |
@@ -244,7 +244,7 @@ Keel **uses** it. Keel is **not** named after it.
 
 The keel is set. The rest is your product.
 
-If it helps, leave a ⭐ on [Keel](https://github.com/fzf54122/keel) and [fast_generic_api](https://github.com/fzf54122/fast_generic_api)
+If it helps, leave a ⭐ on [Keel](https://github.com/fzf54122/keel) and [fast_generic_api](https://github.com/fzf54122/facet-api)
 
 <br/>
 
