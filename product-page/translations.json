@@ -13,7 +13,30 @@
         "JWT、角色权限与审计能力",
         "可选保留 Demo 和 Celery，支持后续 Copier 更新"
       ],
-      "commandLabel": "生成项目，再安装开发依赖并启动；--trust 允许执行模板生成脚本"
+      "commandLabel": "生成项目，再安装开发依赖并启动；--trust 允许执行模板生成脚本",
+      "operations": [
+        {
+          "id": "scaffold",
+          "title": "生成后端骨架",
+          "body": "通过 Copier 创建项目，安装依赖并启动开发服务器。",
+          "code": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+          "note": "--trust 允许执行文档中的生成后任务。信任前请审阅骨架代码，并在提示中选择项目设置。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "module",
+          "title": "按领域扩展模块",
+          "body": "在生成的项目中创建模块，再编写 API、模型、序列化器与服务。",
+          "code": "make module name=order",
+          "note": "在 application/apis.py 汇总路由，在 application/models/__init__.py 注册模型。业务逻辑不要放进 common/。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "migrate",
+          "title": "准备数据库迁移",
+          "body": "生产前禁用自动建表，使用明确的数据库迁移。",
+          "code": "make revision m=\"init\"\nmake migrate",
+          "note": "设置 DEBUG=false 与 AUTO_CREATE_TABLES=false，修改默认管理员密码和 SECRET_KEY，并为目标数据库配置 DATABASE_URL。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "en": {
       "name": "Keel",
@@ -25,7 +48,30 @@
         "JWT authentication, role permissions, and auditing",
         "Optional demo and Celery components, with Copier updates"
       ],
-      "commandLabel": "Generate a project, install development dependencies, and start it; --trust permits template generation scripts"
+      "commandLabel": "Generate a project, install development dependencies, and start it; --trust permits template generation scripts",
+      "operations": [
+        {
+          "id": "scaffold",
+          "title": "Generate a backend foundation",
+          "body": "Create a project with Copier, install its dependencies, and start the development server.",
+          "code": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+          "note": "--trust permits the documented post-generation task. Review scaffold code before trusting it; choose project settings in the prompts. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "module",
+          "title": "Grow by domain module",
+          "body": "Generate a module in the created project, then add its APIs, models, serializers, and services.",
+          "code": "make module name=order",
+          "note": "Aggregate routes in application/apis.py and register models in application/models/__init__.py. Keep business logic out of common/. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        },
+        {
+          "id": "migrate",
+          "title": "Prepare database migrations",
+          "body": "Before production, disable automatic table creation and apply explicit migrations.",
+          "code": "make revision m=\"init\"\nmake migrate",
+          "note": "Set DEBUG=false and AUTO_CREATE_TABLES=false, rotate the default admin password and SECRET_KEY, and configure DATABASE_URL for your target database. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+        }
+      ]
     },
     "command": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
     "docs": "https://github.com/fzf54122/keel/blob/main/README.md",
