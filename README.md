@@ -24,7 +24,7 @@ FastAPI 应用脚手架 · DRF 手感 · SQLAlchemy · RBAC
 - 用 **ViewSet** 写接口（DRF 那套肌肉记忆）
 - 用 **SQLAlchemy 2.x async** 落库
 - 自带 **JWT + RBAC + 审计 + Demo**
-- 底层 CRUD 引擎交给 [`fast_generic_api`](https://github.com/fzf54122/fast_generic_api)
+- 底层 CRUD 引擎交给 [`fast_generic_api`](https://github.com/fzf54122/facet-api)
 
 你负责业务；规范、分层、启动引导，Keel 先钉死。
 
@@ -234,7 +234,7 @@ Keel **用**它，不 **叫**它的名字。
 
 | | 项目 | 角色 |
 | --- | --- | --- |
-| ⚙️ | [fast_generic_api](https://github.com/fzf54122/fast_generic_api) | CRUD 引擎 |
+| ⚙️ | [fast_generic_api](https://github.com/fzf54122/facet-api) | CRUD 引擎 |
 | ⚡ | [FastAPI](https://fastapi.tiangolo.com/) | 异步 Web 骨架 |
 | 🗄️ | [SQLAlchemy](https://www.sqlalchemy.org/) · [Alembic](https://alembic.sqlalchemy.org/) | ORM · 迁移 |
 | 🎯 | [Django REST framework](https://www.django-rest-framework.org/) | ViewSet 手感的源头 |
@@ -243,7 +243,7 @@ Keel **用**它，不 **叫**它的名字。
 
 龙骨立好了。剩下的，交给你的业务。
 
-有用的话，给 [Keel](https://github.com/fzf54122/keel) 和 [fast_generic_api](https://github.com/fzf54122/fast_generic_api) 各一颗 ⭐
+有用的话，给 [Keel](https://github.com/fzf54122/keel) 和 [fast_generic_api](https://github.com/fzf54122/facet-api) 各一颗 ⭐
 
 <br/>
 
