@@ -6,7 +6,7 @@
     "zh": {
       "name": "Keel",
       "kind": "FastAPI 应用脚手架",
-      "summary": "先生成可靠的后端骨架，再专注业务本身。",
+      "summary": "搭好后端，专注业务。",
       "description": "Keel 通过 Copier 生成 FastAPI 项目，预置 ViewSet、SQLAlchemy 异步数据层、JWT、RBAC、审计和示例接口；底层 CRUD 能力来自 fast_generic_api。",
       "features": [
         "生成项目名、表前缀、随机密钥与 .env",
@@ -41,7 +41,7 @@
     "en": {
       "name": "Keel",
       "kind": "FastAPI application scaffold",
-      "summary": "Generate a sound backend foundation, then build on it.",
+      "summary": "Backend ready. Build your idea.",
       "description": "Keel uses Copier to generate a FastAPI project with ViewSets, async SQLAlchemy, JWT, RBAC, auditing, and example endpoints already in place. Its CRUD foundation comes from fast_generic_api.",
       "features": [
         "Generate project identity, table prefix, random secrets, and .env",
