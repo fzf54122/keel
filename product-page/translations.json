@@ -6,76 +6,89 @@
     "zh": {
       "name": "Keel",
       "kind": "FastAPI 应用脚手架",
-      "summary": "搭好后端，专注业务。",
-      "description": "Keel 通过 Copier 生成 FastAPI 项目，预置 ViewSet、SQLAlchemy 异步数据层、JWT、RBAC、审计和示例接口；底层 CRUD 能力来自 fast_generic_api。",
+      "summary": "骨架先就位，业务接着长。",
+      "description": "用 Copier 生成分层清晰的 FastAPI 项目。异步数据层、登录、角色权限和审计已就位，你从业务模块开始，而不是反复搭建基础设施。",
       "features": [
         "生成项目名、表前缀、随机密钥与 .env",
         "JWT、角色权限与审计能力",
-        "可选保留 Demo 和 Celery，支持后续 Copier 更新"
+        "示例模块与 Celery 按需保留，支持 Copier 更新"
       ],
-      "commandLabel": "生成项目，再安装开发依赖并启动；--trust 允许执行模板生成脚本",
+      "commandLabel": "生成项目并启动开发服务器",
       "operations": [
         {
           "id": "scaffold",
           "title": "生成后端骨架",
           "body": "通过 Copier 创建项目，安装依赖并启动开发服务器。",
-          "code": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
-          "note": "--trust 允许执行文档中的生成后任务。信任前请审阅骨架代码，并在提示中选择项目设置。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "code": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+          "note": "需要 Python 3.11+、uv 和 make。此示例使用 SQLite；--trust 允许执行模板脚本，请先审阅代码。"
         },
         {
           "id": "module",
           "title": "按领域扩展模块",
           "body": "在生成的项目中创建模块，再编写 API、模型、序列化器与服务。",
           "code": "make module name=order",
-          "note": "在 application/apis.py 汇总路由，在 application/models/__init__.py 注册模型。业务逻辑不要放进 common/。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "在 application/apis.py 汇总路由，在 application/models/__init__.py 注册模型；业务逻辑放在领域模块中。"
         },
         {
           "id": "migrate",
           "title": "准备数据库迁移",
           "body": "生产前禁用自动建表，使用明确的数据库迁移。",
           "code": "make revision m=\"init\"\nmake migrate",
-          "note": "设置 DEBUG=false 与 AUTO_CREATE_TABLES=false，修改默认管理员密码和 SECRET_KEY，并为目标数据库配置 DATABASE_URL。 · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "设置 DEBUG=false 与 AUTO_CREATE_TABLES=false，修改默认管理员密码和 SECRET_KEY，并配置目标数据库的 DATABASE_URL。"
         }
       ]
     },
     "en": {
       "name": "Keel",
       "kind": "FastAPI application scaffold",
-      "summary": "Backend ready. Build your idea.",
-      "description": "Keel uses Copier to generate a FastAPI project with ViewSets, async SQLAlchemy, JWT, RBAC, auditing, and example endpoints already in place. Its CRUD foundation comes from fast_generic_api.",
+      "summary": "Start with structure. Build your business.",
+      "description": "Generate a layered FastAPI project with Copier. Async data access, authentication, role permissions, and auditing are in place, so you can start with domain modules instead of rebuilding the foundations.",
       "features": [
         "Generate project identity, table prefix, random secrets, and .env",
         "JWT authentication, role permissions, and auditing",
         "Optional demo and Celery components, with Copier updates"
       ],
-      "commandLabel": "Generate a project, install development dependencies, and start it; --trust permits template generation scripts",
+      "commandLabel": "Generate a project and start the development server",
       "operations": [
         {
           "id": "scaffold",
           "title": "Generate a backend foundation",
           "body": "Create a project with Copier, install its dependencies, and start the development server.",
-          "code": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
-          "note": "--trust permits the documented post-generation task. Review scaffold code before trusting it; choose project settings in the prompts. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "code": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+          "note": "Requires Python 3.11+, uv, and make. This example selects SQLite. Review the template first: --trust permits its scripts to run."
         },
         {
           "id": "module",
           "title": "Grow by domain module",
           "body": "Generate a module in the created project, then add its APIs, models, serializers, and services.",
           "code": "make module name=order",
-          "note": "Aggregate routes in application/apis.py and register models in application/models/__init__.py. Keep business logic out of common/. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Aggregate routes in application/apis.py and register models in application/models/__init__.py. Keep business logic in domain modules."
         },
         {
           "id": "migrate",
           "title": "Prepare database migrations",
           "body": "Before production, disable automatic table creation and apply explicit migrations.",
           "code": "make revision m=\"init\"\nmake migrate",
-          "note": "Set DEBUG=false and AUTO_CREATE_TABLES=false, rotate the default admin password and SECRET_KEY, and configure DATABASE_URL for your target database. · This is a documented example, not live page output. / 此处为文档示例，不是页面实时输出。"
+          "note": "Set DEBUG=false and AUTO_CREATE_TABLES=false, change the default admin password and SECRET_KEY, and configure DATABASE_URL for your target database."
         }
       ]
     },
-    "command": "uvx --from copier copier copy --trust gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+    "command": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+    "setupMethods": [
+      {
+        "id": "copier",
+        "label": {
+          "zh": "生成项目",
+          "en": "Generate a project"
+        },
+        "code": "uvx --from copier copier copy --trust --data use_postgres=false gh:fzf54122/keel my-api\ncd my-api\nuv sync --group dev\nmake run-reload",
+        "hint": {
+          "zh": "需要 Python 3.11+、uv 和 make。此示例使用 SQLite；--trust 允许执行模板脚本。启动后访问 http://127.0.0.1:8000/docs。",
+          "en": "Requires Python 3.11+, uv, and make. This example selects SQLite; --trust permits template scripts. Open http://127.0.0.1:8000/docs after startup."
+        }
+      }
+    ],
     "docs": "https://github.com/fzf54122/keel/blob/main/README.md",
-    "release": null,
     "preserve": [
       "keel",
       "fast_generic_api",
@@ -83,6 +96,7 @@
       "KeelService",
       "KeelViewSet",
       "KeelModel"
-    ]
+    ],
+    "license": "https://github.com/fzf54122/keel/blob/main/LICENSE"
   }
 }
