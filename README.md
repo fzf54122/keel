@@ -1,32 +1,14 @@
-# Keel
+# ⛵ Keel
 
-<div align="center">
+**从一个能跑起来的示例开始写 FastAPI 服务。**
 
-**先立龙骨，再长业务。**
+Keel 生成的项目自带 JWT 登录、角色权限和审计日志。跟着示例模块，用熟悉的 DRF 风格 ViewSet 写接口，用 SQLAlchemy 2.x 异步读写数据。
 
-FastAPI 应用脚手架 · DRF 手感 · SQLAlchemy · RBAC
+[产品页](https://fzf54122.github.io/keel/) · [创建项目](#一键创建项目) · [业务扩展](#业务扩展) · [English](README.en.md) · [作品集](https://fzf54122.github.io/)
 
-[简体中文](README.md) · [English](README.en.md)
+## 业务代码放在哪里？
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
-[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.x-red.svg)](https://www.sqlalchemy.org/)
-[![License](https://img.shields.io/badge/License-Apache_2.0-yellow.svg)](LICENSE)
-
-</div>
-
----
-
-船可以没有装修，但不能没有龙骨。
-
-**Keel** 不做又一个 CRUD 库。它给你一套能直接开干的后端骨架：
-
-- 用 **ViewSet** 写接口（DRF 那套肌肉记忆）
-- 用 **SQLAlchemy 2.x async** 落库
-- 自带 **JWT + RBAC + 审计 + Demo**
-- 底层 CRUD 引擎交给 [`fast_generic_api`](https://github.com/fzf54122/facet-api)
-
-你负责业务；规范、分层、启动引导，Keel 先钉死。
+Keel 用 [Facet](https://github.com/fzf54122/facet)（`fast_generic_api`）处理通用增删改查。新业务放进 `application/modules/`，各模块共享同一套基础设施。
 
 ```text
 common/                 脚手架能力（可复用）
@@ -234,7 +216,7 @@ Keel **用**它，不 **叫**它的名字。
 
 | | 项目 | 角色 |
 | --- | --- | --- |
-| ⚙️ | [fast_generic_api](https://github.com/fzf54122/facet-api) | CRUD 引擎 |
+| ⚙️ | [fast_generic_api](https://github.com/fzf54122/facet) | CRUD 引擎 |
 | ⚡ | [FastAPI](https://fastapi.tiangolo.com/) | 异步 Web 骨架 |
 | 🗄️ | [SQLAlchemy](https://www.sqlalchemy.org/) · [Alembic](https://alembic.sqlalchemy.org/) | ORM · 迁移 |
 | 🎯 | [Django REST framework](https://www.django-rest-framework.org/) | ViewSet 手感的源头 |
@@ -243,7 +225,7 @@ Keel **用**它，不 **叫**它的名字。
 
 龙骨立好了。剩下的，交给你的业务。
 
-有用的话，给 [Keel](https://github.com/fzf54122/keel) 和 [fast_generic_api](https://github.com/fzf54122/facet-api) 各一颗 ⭐
+有用的话，给 [Keel](https://github.com/fzf54122/keel) 和 [fast_generic_api](https://github.com/fzf54122/facet) 各一颗 ⭐
 
 <br/>
 

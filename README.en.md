@@ -1,32 +1,14 @@
-# Keel
+# ⛵ Keel
 
-<div align="center">
+**Start a FastAPI service with a working example.**
 
-**Raise the keel first. Grow the product later.**
+Keel generates a project with JWT authentication, role-based access control and audit logging. Follow the example module to write your first endpoint with DRF-style ViewSets and async SQLAlchemy 2.x.
 
-FastAPI app scaffold · DRF-style ViewSets · SQLAlchemy · RBAC
+[Product page](https://fzf54122.github.io/keel/) · [Create a project](#create-a-project-one-command) · [Extend](#extend) · [简体中文](README.md) · [Portfolio](https://fzf54122.github.io/)
 
-[简体中文](README.md) · [English](README.en.md)
+## Where does business code go?
 
-[![Python](https://img.shields.io/badge/Python-3.11+-blue.svg)](https://www.python.org/downloads/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-green.svg)](https://fastapi.tiangolo.com/)
-[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.x-red.svg)](https://www.sqlalchemy.org/)
-[![License](https://img.shields.io/badge/License-Apache_2.0-yellow.svg)](LICENSE)
-
-</div>
-
----
-
-A ship can launch without furniture. It cannot launch without a keel.
-
-**Keel** is not another CRUD library. It is a backend skeleton you can start shipping on:
-
-- Write APIs with **ViewSets** (DRF muscle memory)
-- Persist with **SQLAlchemy 2.x async**
-- Ship with **JWT + RBAC + audit + a demo module**
-- Leave generic CRUD to [`fast_generic_api`](https://github.com/fzf54122/facet-api)
-
-You own the business. Keel nails structure, conventions, and bootstrap.
+Keel uses [Facet](https://github.com/fzf54122/facet) (`fast_generic_api`) for common CRUD operations. Put domain-specific code in `application/modules/` so each module can reuse the same infrastructure.
 
 ```text
 common/                 scaffold primitives (reusable)
@@ -235,7 +217,7 @@ Keel **uses** it. Keel is **not** named after it.
 
 | | Project | Role |
 | --- | --- | --- |
-| ⚙️ | [fast_generic_api](https://github.com/fzf54122/facet-api) | CRUD engine |
+| ⚙️ | [fast_generic_api](https://github.com/fzf54122/facet) | CRUD engine |
 | ⚡ | [FastAPI](https://fastapi.tiangolo.com/) | async web core |
 | 🗄️ | [SQLAlchemy](https://www.sqlalchemy.org/) · [Alembic](https://alembic.sqlalchemy.org/) | ORM · migrations |
 | 🎯 | [Django REST framework](https://www.django-rest-framework.org/) | the ViewSet feel |
@@ -244,7 +226,7 @@ Keel **uses** it. Keel is **not** named after it.
 
 The keel is set. The rest is your product.
 
-If it helps, leave a ⭐ on [Keel](https://github.com/fzf54122/keel) and [fast_generic_api](https://github.com/fzf54122/facet-api)
+If it helps, leave a ⭐ on [Keel](https://github.com/fzf54122/keel) and [fast_generic_api](https://github.com/fzf54122/facet)
 
 <br/>
 
